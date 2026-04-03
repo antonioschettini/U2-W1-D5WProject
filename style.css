@@ -1,0 +1,136 @@
+body {
+  font-family: "roboto", sans-serif;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+header {
+  width: 100%;
+  background-color: #ffc017;
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5em;
+  border-bottom: solid 1.5px black;
+  box-sizing: border-box;
+  font-family: "Spectral", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+nav a {
+  text-decoration: none;
+  color: black;
+  font-weight: bolder;
+}
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+nav div:nth-child(2) {
+  display: flex;
+  gap: 15px;
+  margin-right: 20px;
+  align-items: center;
+  justify-content: center;
+}
+
+nav div:nth-child(2) button {
+  background-color: #191919;
+  color: white;
+  border-radius: 20px;
+  padding: 0.5em 1em;
+}
+
+nav div p {
+  margin-bottom: 0;
+}
+
+.hero {
+  background-color: #ffc017;
+  border-bottom: solid 1.5px black;
+  padding: 3em 1em;
+  display: flex;
+  flex-direction: column;
+  align-items: left;
+  justify-content: center;
+}
+
+h1 {
+  font-weight: bold;
+  font-size: 48px;
+  margin-bottom: 0.8em;
+}
+
+p {
+  margin-bottom: 1.5em;
+}
+
+.hero button {
+  background-color: #191919;
+  color: white;
+  border-radius: 20px;
+  max-width: fit-content;
+  padding: 0.5em 2em;
+}
+
+.titoloConIcona {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+
+article {
+  padding: 1.5em;
+}
+
+h4 {
+  font-weight: bolder;
+}
+.articleCard {
+  display: flex;
+  gap: 20px;
+  font-family: sans-serif;
+  align-items: flex-start;
+  margin-top: 1em;
+}
+
+.number {
+  font-size: 30px;
+  font-weight: bold;
+  color: #e0e0e0;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.author img {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+}
+
+.title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.footer-info {
+  color: gray;
+  font-size: 13px;
+  display: flex;
+  gap: 5px;
+}
