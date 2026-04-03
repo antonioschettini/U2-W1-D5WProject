@@ -1,20 +1,45 @@
+@keyframes scompare {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
 body {
   font-family: "roboto", sans-serif;
   margin: 0;
   padding: 0;
   width: 100%;
+  line-height: 1em;
 }
 header {
   width: 100%;
   background-color: #ffc017;
   display: flex;
   justify-content: space-between;
-  padding: 0.5em;
+  padding: 0.6em;
   border-bottom: solid 1.5px black;
   box-sizing: border-box;
   font-family: "Spectral", serif;
   font-weight: 400;
   font-style: normal;
+  position: sticky;
+  top: 0;
+  background-color: #ffc017;
+  z-index: 1;
+  transition: 0.3s;
+}
+
+header.scrolled {
+  background-color: white;
+}
+
+.testo-scompare {
+  display: none;
 }
 
 nav a {
@@ -27,8 +52,15 @@ nav {
   justify-content: space-between;
   align-items: center;
   width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 1;
 }
-
+nav img:hover {
+  transform: scale(1.1);
+  transition: transform 0.2s ease-in-out;
+  cursor: pointer;
+}
 nav div:nth-child(2) {
   display: flex;
   gap: 15px;
@@ -42,6 +74,19 @@ nav div:nth-child(2) button {
   color: white;
   border-radius: 20px;
   padding: 0.5em 1em;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.664);
+}
+
+nav div:nth-child(2) button:hover {
+  color: black;
+  background-color: white;
+}
+
+header.scrolled nav div:nth-child(2) button {
+  background-color: #1a8917;
+  color: white;
+  border-color: rgba(172, 255, 47, 0.637);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.664);
 }
 
 nav div p {
@@ -74,6 +119,25 @@ p {
   border-radius: 20px;
   max-width: fit-content;
   padding: 0.5em 2em;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.664);
+}
+.hero button:hover {
+  color: black;
+  background-color: white;
+}
+a:hover,
+button:hover,
+.tag:hover {
+  transform: scale(1.1);
+  transition: transform 0.2s ease-in-out;
+  cursor: pointer;
+}
+
+a,
+button,
+.tag {
+  display: inline-block;
+  transition: transform 0.2s ease-in-out;
 }
 
 .titoloConIcona {
@@ -86,7 +150,15 @@ article {
   padding: 1.5em;
 }
 
-h4 {
+h4,
+h3,
+h6,
+h5,
+h2 {
+  font-weight: bolder;
+}
+
+strong {
   font-weight: bolder;
 }
 .articleCard {
@@ -94,7 +166,7 @@ h4 {
   gap: 20px;
   font-family: sans-serif;
   align-items: flex-start;
-  margin-top: 1em;
+  margin-top: 1.5em;
 }
 
 .number {
@@ -132,5 +204,241 @@ h4 {
   color: gray;
   font-size: 13px;
   display: flex;
-  gap: 5px;
+  justify-content: space-between;
+}
+
+.firstSection {
+  border-bottom: 1px solid rgb(184, 184, 184);
+}
+
+.secondSection {
+  padding: 20px;
+  border-bottom: 1px solid rgb(184, 184, 184);
+}
+
+h3 {
+  font-size: 14px;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+.tags-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tag {
+  background-color: white;
+  border: 1px solid #e0e0e0;
+  padding: 8px 16px;
+  border-radius: 4px;
+  color: #757575;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.tag:hover {
+  border-color: black;
+  color: black;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  padding: 20px;
+}
+
+.links a {
+  text-decoration: none;
+  color: #757575;
+  font-family: sans-serif;
+  font-size: 14px;
+}
+
+.links a:hover {
+  color: black;
+}
+
+.thirdSection {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  gap: 40px;
+}
+
+.subtitle {
+  color: gray;
+  margin-top: 1em;
+}
+
+.title {
+  margin-top: 1em;
+}
+
+.singleArticle {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-evenly;
+}
+
+.article-image {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.article-image img {
+  width: 100%;
+}
+
+.meta-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: gray;
+}
+svg {
+  display: none;
+}
+
+@media screen and (min-width: 800px) {
+  .firstSection {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .titoloConIcona {
+    width: 100%;
+    margin-bottom: 20px;
+  }
+
+  .articleCard {
+    width: 50%;
+    margin-bottom: 30px;
+  }
+  .hero {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #ffc017;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .hero-text {
+    width: 50%;
+    padding: 1em;
+  }
+
+  .hero-image {
+    width: 50%;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .hero-image svg {
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    height: auto;
+    padding-right: 0;
+  }
+  .article-image img {
+    width: 100%;
+  }
+
+  @media screen and (min-width: 800px) {
+    svg g path {
+      opacity: 0;
+      animation: scompare 4s infinite ease-in-out;
+    }
+  }
+  svg g:nth-child(5n + 1) path {
+    animation-delay: 0s !important;
+  }
+  svg g:nth-child(3n + 2) path {
+    animation-delay: 0.8s !important;
+  }
+  svg g:nth-child(4n + 3) path {
+    animation-delay: 1.5s !important;
+  }
+  svg g:nth-child(7n + 4) path {
+    animation-delay: 2.3s !important;
+  }
+  svg g:nth-child(11n + 5) path {
+    animation-delay: 3.1s !important;
+  }
+  svg g:nth-child(7) path,
+  svg g:nth-child(19) path,
+  svg g:nth-child(33) path {
+    animation-duration: 6s !important;
+    animation-delay: 1s !important;
+  }
+  .singleArticle {
+    justify-content: space-between;
+  }
+}
+
+header {
+  padding: 0.8em;
+}
+.testo-scompare {
+  display: inline-block;
+  margin-left: 0.5em;
+}
+
+@media screen and (min-width: 1200px) {
+  nav {
+    padding-right: 5em;
+    padding-left: 5em;
+  }
+  .hero {
+    padding-left: 5em;
+  }
+  .firstSection,
+  .secondSection,
+  .thirdSection,
+  .links {
+    padding-left: 5em;
+    padding-right: 5em;
+  }
+
+  .desktop-layout {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-evenly;
+    align-items: flex-start;
+    gap: 50px;
+    padding: 0 5em;
+  }
+
+  .aside {
+    display: flex;
+    flex-direction: column;
+  }
+  .main-content {
+    width: 65%;
+  }
+
+  .sidebar {
+    width: 30%;
+    position: sticky;
+    top: 100px;
+    height: fit-content;
+  }
+
+  .secondSection,
+  .thirdSection,
+  .links {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .secondSection {
+    margin-top: 1.5em;
+  }
 }
